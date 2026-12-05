@@ -102,6 +102,7 @@ fn every_local_link_and_image_resolves() {
 fn the_home_page_names_what_is_sold_and_what_is_open() {
     let html = fs::read_to_string(build().join("index.html")).expect("home");
     assert!(html.contains("SynthWave"));
+    assert!(html.contains("Pixelands"));
     assert!(html.contains("Dodai UI"));
     // Regression: Instruments and watch face development are not shown (not public, not open source).
     assert!(!html.contains("Instruments"));
@@ -143,6 +144,15 @@ fn copy_dir_keeps_the_tree_and_replaces_files() {
         "new"
     );
     assert!(dodaitech_website::copy_dir(&a.join("missing"), &b).is_err());
+}
+
+#[test]
+fn the_watch_face_page_shows_pixelands_with_its_four_looks() {
+    let html = fs::read_to_string(build().join("products/watchfaces/index.html")).expect("page");
+    for look in ["Adventure", "Classic", "HD", "Jurassic"] {
+        assert!(html.contains(look), "{look}");
+    }
+    assert!(html.contains("id=\"pixelands\""));
 }
 
 #[test]

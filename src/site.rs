@@ -417,6 +417,10 @@ fn home_page(s: &Site<'_>) -> io::Result<()> {
                 s.link(out, ControlSize::Small, GARMIN_STORE, Some(IconId::OpenInNew), "Get it on Connect IQ")
             ),
         ),
+        project("products/watchfaces/#pixelands", faces("", "wear-pixelands-hd", "garmin-pixelands-jurassic"), IconId::Watch, "Pixelands watch face", format!("{}{}", badge(Tone::Warning, "Paid"), badge(Tone::Info, "Wear OS · Garmin")),
+            "An 8-bit game map on your wrist, with four looks: Adventure, Classic, HD and Jurassic. The sky follows the hour and the weather, a little hero bumps the time like question blocks and a dinosaur eats it. Submitted to the Connect IQ Store; the Wear OS version is coming to Google Play.",
+            s.link(prim, ControlSize::Small, "products/watchfaces/#pixelands", Some(IconId::Watch), "See the watch face"),
+        ),
     ].concat();
     let stack = [
         (
@@ -461,9 +465,12 @@ fn watchfaces_page(s: &Site<'_>) -> io::Result<()> {
     // Watch faces
     let gal: String = [("wear-synthwave", "Wear OS, Flat"), ("wear-synthwave_mountains", "Wear OS, Mountains"), ("garmin-synthwave", "Garmin, Flat"), ("garmin-synthwave_mountains", "Garmin, Mountains"), ("wear-synthwave_mountains-ambient", "Wear OS, always-on"), ("garmin-synthwave_mountains-ambient", "Garmin, always-on")]
         .iter().map(|(f, c)| format!("<figure><img src=\"../../img/{f}.png\" alt=\"{c}\"><figcaption>{c}</figcaption></figure>")).collect();
+    let pgal: String = [("wear-pixelands-adventure", "Wear OS, Adventure"), ("wear-pixelands-classic", "Wear OS, Classic"), ("garmin-pixelands-hd", "Garmin, HD"), ("garmin-pixelands-jurassic", "Garmin, Jurassic"), ("wear-pixelands-hd", "Wear OS, HD"), ("wear-pixelands-ambient", "Wear OS, always-on")]
+        .iter().map(|(f, c)| format!("<figure><img src=\"../../img/{f}.png\" alt=\"{c}\"><figcaption>{c}</figcaption></figure>")).collect();
     let wf = format!(
         "<section><h1>Watch faces</h1><p class=\"lead\">One look on two platforms: Wear OS in Watch Face Format, and Garmin Connect IQ. Every face has an always-on variant that keeps the lit area small, so AMOLED screens stay safe.</p></section>\
 <section><h2>SynthWave</h2><div class=\"stage\"><div class=\"gal\">{gal}</div></div></section>\
+<section id=\"pixelands\"><h2>Pixelands</h2><p class=\"lead\">A pixel-art game map with four looks you choose in the settings: Adventure, Classic, HD and Jurassic. The sky follows the real hour and the weather, and the always-on mode keeps a grey dot-matrix time.</p><div class=\"stage\"><div class=\"gal\">{pgal}</div></div><p>In HD a little hero runs under the time and bumps its bottom dots like question blocks; they break and grow back. In Jurassic a long-neck dinosaur eats them as its head passes, under a smoking volcano. Submitted to the Connect IQ Store for Garmin; the Wear OS version is coming to Google Play.</p></section>\
 <section><div class=\"grid\"><div class=\"dodai-panel\">{}<h3>{}SynthWave for Wear OS</h3><p>A watch face in Watch Face Format with two looks, Flat and Mountains at dusk. Light on the battery, with a true always-on mode.</p><p>Coming soon to Google Play.</p></div><div class=\"dodai-panel\">{}<h3>{}SynthWave for Garmin</h3><p>The same watch face for Connect IQ, with an AMOLED-safe always-on mode.</p><p>{}</p></div></div></section>",
         faces("../../", "wear-synthwave", "wear-synthwave_mountains"),
         s.ico(IconId::Watch),
@@ -480,7 +487,7 @@ fn watchfaces_page(s: &Site<'_>) -> io::Result<()> {
     s.page(
         "products/watchfaces",
         "Watch faces – Dodai Tech",
-        "Watch faces for Wear OS and Garmin with matching looks and always-on modes.",
+        "Watch faces for Wear OS and Garmin: SynthWave and Pixelands, with matching looks and always-on modes.",
         &wf,
     )?;
     Ok(())
