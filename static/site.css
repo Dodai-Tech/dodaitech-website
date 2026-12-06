@@ -56,3 +56,8 @@ header nav{margin-left:auto}
 
 .icon-link{display:inline-flex;align-items:center;gap:.4rem}
 .prose{max-width:46rem}.prose .dodai-panel{padding:2rem}.prose h2{font-size:1.2rem;margin:1.75rem 0 .5rem}.prose h2:first-child{margin-top:0}.prose .dodai-panel p{margin:0 0 .75rem}.prose .dodai-panel a{color:var(--dodai-accent)}.prose code{font-family:var(--dodai-font-mono,ui-monospace,monospace);font-size:.9em}
+
+a:focus-visible,button:focus-visible{outline:2px solid var(--dodai-accent);outline-offset:3px}
+.skip{position:absolute;left:1rem;top:-4rem;z-index:100;padding:.5rem .9rem;border-radius:.5rem;background:var(--dodai-accent);color:var(--dodai-background);text-decoration:none;font-weight:600}
+.skip:focus{top:1rem}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

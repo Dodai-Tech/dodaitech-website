@@ -222,3 +222,63 @@ fn the_home_page_offers_the_garmin_store_button() {
     assert!(html.contains("Get it on Connect IQ"));
     assert!(html.contains("apps.garmin.com/apps/bc5757e4-365b-4714-b4a7-b5d720cdc2d6"));
 }
+
+#[test]
+fn every_page_has_a_canonical_address_a_social_card_and_a_skip_link() {
+    let out = build();
+    for dir in dodaitech_website::site::PAGES {
+        let file = if dir.is_empty() {
+            "index.html".to_string()
+        } else {
+            format!("{dir}/index.html")
+        };
+        let html = fs::read_to_string(out.join(&file)).expect("read page");
+        let want = if dir.is_empty() {
+            "https://dodaitech.dev/".to_string()
+        } else {
+            format!("https://dodaitech.dev/{dir}/")
+        };
+        assert!(
+            html.contains(&format!("<link rel=\"canonical\" href=\"{want}\">")),
+            "{file}: canonical"
+        );
+        assert!(
+            html.contains("og:image\" content=\"https://dodaitech.dev/img/og.png\""),
+            "{file}: og:image"
+        );
+        assert!(html.contains("twitter:card"), "{file}: twitter card");
+        assert!(
+            html.contains("<a class=\"skip\" href=\"#main\">")
+                && html.contains("<main id=\"main\">"),
+            "{file}: skip link"
+        );
+    }
+}
+
+#[test]
+fn the_sitemap_lists_every_page_and_the_404_page_is_built() {
+    let out = build();
+    let map = fs::read_to_string(out.join("sitemap.xml")).expect("sitemap");
+    for dir in dodaitech_website::site::PAGES {
+        let loc = if dir.is_empty() {
+            "https://dodaitech.dev/".to_string()
+        } else {
+            format!("https://dodaitech.dev/{dir}/")
+        };
+        assert!(
+            map.contains(&format!("<loc>{loc}</loc>")),
+            "sitemap misses {loc}"
+        );
+    }
+    let nf = fs::read_to_string(out.join("404.html")).expect("404 page");
+    assert!(nf.contains("Page not found") && !nf.contains("rel=\"canonical\""));
+    assert!(out.join("img/og.png").is_file() && out.join("_headers").is_file());
+}
+
+#[test]
+fn pictures_below_the_fold_load_lazily() {
+    let out = build();
+    let html = fs::read_to_string(out.join("index.html")).expect("home");
+    assert!(html.contains("<img loading=\"lazy\" decoding=\"async\" "));
+    assert!(html.matches("<img ").count() > html.matches("<img loading=").count());
+}

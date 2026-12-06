@@ -7,6 +7,17 @@ use dodai_icons::IconId;
 use dodai_topcoat::html::{Cx, button_classes, esc, icon, tag};
 use std::{fs, io, path::Path};
 
+/// The public address of the site.
+pub const SITE: &str = "https://dodaitech.dev";
+/// The indexable pages (directories of `index.html`; "" is the home page), listed in the sitemap.
+pub const PAGES: &[&str] = &[
+    "",
+    "products/watchfaces",
+    "design-system",
+    "design-system/components",
+    "design-system/charts",
+    "privacy",
+];
 const GITHUB: &str = "https://github.com/Dodai-Tech";
 /// The SynthWave listing in the Garmin Connect IQ Store.
 const GARMIN_STORE: &str = "https://apps.garmin.com/apps/bc5757e4-365b-4714-b4a7-b5d720cdc2d6";
@@ -51,23 +62,99 @@ impl Site<'_> {
         let l = |h: &str, t: &str| format!("<a href=\"{depth}{h}\">{t}</a>");
         let gh = self.ico(IconId::GithubLogo);
         format!(
-            "<header><a class=\"brand\" href=\"{depth}\"><img src=\"/img/logo.png\" width=\"32\" height=\"32\" alt=\"\"><b>Dodai Tech</b></a><nav>{}{}<a class=\"icon-link\" href=\"{GITHUB}\" aria-label=\"GitHub\" title=\"GitHub\">{gh}</a></nav>{THEME_SWITCH}</header>",
+            "<header><a class=\"brand\" href=\"{depth}\"><img src=\"/img/logo.png\" width=\"32\" height=\"32\" alt=\"\"><b>Dodai Tech</b></a><nav aria-label=\"Main\">{}{}<a class=\"icon-link\" href=\"{GITHUB}\" aria-label=\"GitHub\" title=\"GitHub\">{gh}</a></nav>{THEME_SWITCH}</header>",
             l("design-system/", "Design system"),
             l("products/watchfaces/", "Watch faces")
         )
     }
     fn page(&self, dir: &str, title: &str, desc: &str, body: &str) -> io::Result<()> {
-        let depth = "../".repeat(dir.matches('/').count() + usize::from(!dir.is_empty()));
-        let depth = if dir.is_empty() { String::new() } else { depth };
-        let gh = self.ico(IconId::GithubLogo);
-        let html = format!(
-            "<!doctype html>\n<html lang=\"en\" data-theme=\"dodai\"><head>\n<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>{title}</title>\n<meta name=\"description\" content=\"{desc}\">\n<link rel=\"icon\" href=\"/favicon.png\">\n<link rel=\"stylesheet\" href=\"/dodai.css\"><link rel=\"stylesheet\" href=\"/site.css\">\n<script>{THEME_JS}</script>\n</head>\n<body><div class=\"wrap\">{}\n<main>{body}</main>\n<footer><span>© 2026 Dodai Tech</span><span><a class=\"icon-link\" href=\"{GITHUB}\">{gh}GitHub</a> · <a href=\"/privacy/\">Privacy policy</a> · <a href=\"mailto:{MAIL}\">{MAIL}</a></span></footer>\n</div></body></html>\n",
-            self.nav(&depth)
-        );
+        let html = self.render(dir, title, desc, body);
         let p = self.dest.join(dir);
         fs::create_dir_all(&p)?;
         fs::write(p.join("index.html"), html)
     }
+    /// The page as HTML: `dir` is where it lives, which gives its canonical address and its relative links.
+    fn render(&self, dir: &str, title: &str, desc: &str, body: &str) -> String {
+        let canon = if dir.is_empty() {
+            format!("{SITE}/")
+        } else {
+            format!("{SITE}/{dir}/")
+        };
+        let depth = "../".repeat(dir.matches('/').count() + usize::from(!dir.is_empty()));
+        let depth = if dir.is_empty() { String::new() } else { depth };
+        let gh = self.ico(IconId::GithubLogo);
+        let html = format!(
+            "<!doctype html>\n<html lang=\"en\" data-theme=\"dodai\"><head>\n<meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>{title}</title>\n<meta name=\"description\" content=\"{desc}\">\n<link rel=\"canonical\" href=\"{canon}\">\n<meta property=\"og:type\" content=\"website\"><meta property=\"og:site_name\" content=\"Dodai Tech\"><meta property=\"og:title\" content=\"{title}\"><meta property=\"og:description\" content=\"{desc}\"><meta property=\"og:url\" content=\"{canon}\"><meta property=\"og:image\" content=\"{SITE}/img/og.png\"><meta property=\"og:image:width\" content=\"1200\"><meta property=\"og:image:height\" content=\"630\"><meta name=\"twitter:card\" content=\"summary_large_image\">\n<meta name=\"theme-color\" content=\"#0e1116\">\n<link rel=\"icon\" href=\"/favicon.png\">\n<link rel=\"stylesheet\" href=\"/dodai.css\"><link rel=\"stylesheet\" href=\"/site.css\">\n<script>{THEME_JS}</script>\n</head>\n<body><a class=\"skip\" href=\"#main\">Skip to content</a><div class=\"wrap\">{}\n<main id=\"main\">{body}</main>\n<footer><span>© 2026 Dodai Tech</span><span><a class=\"icon-link\" href=\"{GITHUB}\">{gh}GitHub</a> · <a href=\"/privacy/\">Privacy policy</a> · <a href=\"mailto:{MAIL}\">{MAIL}</a></span></footer>\n</div></body></html>\n",
+            self.nav(&depth)
+        );
+        lazy_images(&html)
+    }
+}
+
+/// Lets the browser load pictures below the fold late: every `<img>` after the first three (the logo and the
+/// two pictures at the top of the home page) gets `loading="lazy" decoding="async"`.
+fn lazy_images(html: &str) -> String {
+    let mut out = String::with_capacity(html.len() + 512);
+    let mut n = 0;
+    for (i, part) in html.split("<img ").enumerate() {
+        if i > 0 {
+            n += 1;
+            out.push_str(if n > 3 {
+                "<img loading=\"lazy\" decoding=\"async\" "
+            } else {
+                "<img "
+            });
+        }
+        out.push_str(part);
+    }
+    out
+}
+
+/// The sitemap of [`PAGES`].
+#[must_use]
+pub fn sitemap() -> String {
+    let urls: String = PAGES
+        .iter()
+        .map(|d| {
+            let loc = if d.is_empty() {
+                format!("{SITE}/")
+            } else {
+                format!("{SITE}/{d}/")
+            };
+            format!("<url><loc>{loc}</loc></url>\n")
+        })
+        .collect();
+    format!(
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n{urls}</urlset>\n"
+    )
+}
+
+/// The 404 page: the site's own frame around a way back.
+fn not_found_page(s: &Site<'_>) -> io::Result<()> {
+    let body = format!(
+        "<section><h1>Page not found</h1><p class=\"lead\">Nothing lives at this address.</p><div class=\"row\">{}</div></section>",
+        s.link(
+            ButtonVariant::Primary,
+            ControlSize::Large,
+            "/",
+            None,
+            "Back home"
+        )
+    );
+    let html = s
+        .render(
+            "404-page",
+            "Not found – Dodai Tech",
+            "This page does not exist.",
+            &body,
+        )
+        .replace(
+            "<link rel=\"canonical\" href=\"https://dodaitech.dev/404-page/\">\n",
+            "",
+        )
+        // the page answers at any address, so its links are absolute
+        .replace("=\"../", "=\"/");
+    fs::write(s.dest.join("404.html"), html)
 }
 
 const COMPONENTS: &[(&str, &str, &[&str])] = &[
@@ -369,7 +456,9 @@ pub fn build(dest: &Path) -> io::Result<()> {
     design_system_page(&s)?;
     components_page(&s)?;
     charts_page(&s)?;
-    privacy_page(&s)
+    privacy_page(&s)?;
+    not_found_page(&s)?;
+    fs::write(dest.join("sitemap.xml"), sitemap())
 }
 
 /// Pictures of the projects: a frame of one of the site's own shaders, or the watch faces.

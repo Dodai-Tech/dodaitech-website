@@ -1,7 +1,7 @@
 {
   "name": "dodaitech",
   "compatibility_date": "2026-01-01",
-  "assets": { "directory": "./public" },
+  "assets": { "directory": "./public", "not_found_handling": "404-page" },
   "routes": [
     { "pattern": "dodaitech.dev", "custom_domain": true },
     { "pattern": "www.dodaitech.dev", "custom_domain": true }
