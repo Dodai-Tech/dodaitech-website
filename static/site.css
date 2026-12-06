@@ -61,3 +61,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--dodai-accent);outli
 .skip{position:absolute;left:1rem;top:-4rem;z-index:100;padding:.5rem .9rem;border-radius:.5rem;background:var(--dodai-accent);color:var(--dodai-background);text-decoration:none;font-weight:600}
 .skip:focus{top:1rem}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.gh-link{display:inline-flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;margin-left:.75rem;border-radius:50%;border:1px solid var(--dodai-border-strong);background:color-mix(in srgb,var(--dodai-text) 8%,transparent);color:var(--dodai-text);text-decoration:none;transition:background .15s,color .15s,box-shadow .15s,transform .15s}
+.gh-link svg{width:1.6rem;height:1.6rem}
+.gh-link:hover,.gh-link:focus-visible{background:var(--dodai-text);color:var(--dodai-background);box-shadow:0 0 0 4px color-mix(in srgb,var(--dodai-text) 18%,transparent);transform:scale(1.06);outline:none}
+@media(max-width:46rem){.gh-link{margin-left:0}}

@@ -62,7 +62,7 @@ impl Site<'_> {
         let l = |h: &str, t: &str| format!("<a href=\"{depth}{h}\">{t}</a>");
         let gh = self.ico(IconId::GithubLogo);
         format!(
-            "<header><a class=\"brand\" href=\"{depth}\"><img src=\"/img/logo.png\" width=\"32\" height=\"32\" alt=\"\"><b>Dodai Tech</b></a><nav aria-label=\"Main\">{}{}<a class=\"icon-link\" href=\"{GITHUB}\" aria-label=\"GitHub\" title=\"GitHub\">{gh}</a></nav>{THEME_SWITCH}</header>",
+            "<header><a class=\"brand\" href=\"{depth}\"><img src=\"/img/logo.png\" width=\"32\" height=\"32\" alt=\"\"><b>Dodai Tech</b></a><nav aria-label=\"Main\">{}{}</nav>{THEME_SWITCH}<a class=\"gh-link\" href=\"{GITHUB}\" aria-label=\"Dodai Tech on GitHub\">{gh}</a></header>",
             l("design-system/", "Design system"),
             l("products/watchfaces/", "Watch faces")
         )
