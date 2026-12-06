@@ -52,6 +52,10 @@
   clock(); x.view();
   document.body.innerHTML = shaders(out());
   keep.observe(document.body, { childList: true, subtree: true });
+  // The keyboard and overlay scripts of the topcoat page (Tabs, Menu, List, Tree, Escape, focus trap...).
+  const keys = document.createElement('script');
+  keys.textContent = dec.decode(new Uint8Array(x.memory.buffer, x.scripts_ptr(), x.scripts_len()));
+  document.body.append(keys);
   const s = document.createElement('script');
   s.src = dir + 'app.js';
   document.body.append(s);
