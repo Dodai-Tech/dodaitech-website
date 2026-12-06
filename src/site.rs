@@ -408,8 +408,8 @@ fn home_page(s: &Site<'_>) -> io::Result<()> {
             "A design-system kit for Rust and the web with four complete designs (Dodai, Cyberpunk, Material 3 and Neo-Brutalism), each in light and dark. Tokens, 160+ components, charts, icons, motion and shaders for gpui, iced, egui, Slint, Bevy and more.",
             format!("{}{}", s.link(prim, ControlSize::Small, "design-system/showcase/", Some(IconId::Palette), "Live showcase"), s.link(out, ControlSize::Small, "design-system/", Some(IconId::OpenInNew), "Read more"))),
     ].concat();
-    let paid = [
-        project("products/watchfaces/", faces("", "wear-synthwave", "garmin-synthwave_mountains"), IconId::Watch, "SynthWave watch face", format!("{}{}", badge(Tone::Warning, "Paid"), badge(Tone::Info, "Wear OS · Garmin")),
+    let products = [
+        project("products/watchfaces/", faces("", "wear-synthwave", "garmin-synthwave_mountains"), IconId::Watch, "SynthWave watch face", format!("{}{}", badge(Tone::Success, "Free"), badge(Tone::Info, "Wear OS · Garmin")),
             "A retro outrun sunset for your wrist, with two looks, Flat and Mountains. The same face on Wear OS and Garmin, with a true always-on mode. Available now on the Connect IQ Store for Garmin; the Wear OS version is coming to Google Play.",
             format!(
                 "{}{}",
@@ -417,7 +417,7 @@ fn home_page(s: &Site<'_>) -> io::Result<()> {
                 s.link(out, ControlSize::Small, GARMIN_STORE, Some(IconId::OpenInNew), "Get it on Connect IQ")
             ),
         ),
-        project("products/watchfaces/#pixelands", faces("", "wear-pixelands-hd", "garmin-pixelands-jurassic"), IconId::Watch, "Pixelands watch face", format!("{}{}", badge(Tone::Warning, "Paid"), badge(Tone::Info, "Wear OS · Garmin")),
+        project("products/watchfaces/#pixelands", faces("", "wear-pixelands-hd", "garmin-pixelands-jurassic"), IconId::Watch, "Pixelands watch face", badge(Tone::Info, "Wear OS · Garmin").to_string(),
             "An 8-bit game map on your wrist, with four looks: Adventure, Classic, HD and Jurassic. The sky follows the hour and the weather, a little hero bumps the time like question blocks and a dinosaur eats it. Submitted to the Connect IQ Store; the Wear OS version is coming to Google Play.",
             s.link(prim, ControlSize::Small, "products/watchfaces/#pixelands", Some(IconId::Watch), "See the watch face"),
         ),
@@ -447,15 +447,15 @@ fn home_page(s: &Site<'_>) -> io::Result<()> {
         .map(|(i, t, p, c)| s.card(*i, t, &format!("<p>{p}</p>{}", Site::chips(c))))
         .collect();
     let home = format!(
-        "<div class=\"hero\"><div><h1>Open source, and a few things worth paying for.</h1><p class=\"lead\">We develop open source software, starting with Dodai UI, a design-system kit with four complete designs. We also make watch faces for Wear OS and Garmin, which we sell.</p><div class=\"row\">{}{}</div></div><div class=\"pair\"><img src=\"img/wear-synthwave.png\" alt=\"SynthWave watch face, flat look\"><img src=\"img/wear-synthwave_mountains.png\" alt=\"SynthWave watch face, mountains look\"></div></div>\
+        "<div class=\"hero\"><div><h1>Open source, and watch faces for your wrist.</h1><p class=\"lead\">We develop open source software, starting with Dodai UI, a design-system kit with four complete designs. We also make watch faces for Wear OS and Garmin.</p><div class=\"row\">{}{}</div></div><div class=\"pair\"><img src=\"img/wear-synthwave.png\" alt=\"SynthWave watch face, flat look\"><img src=\"img/wear-synthwave_mountains.png\" alt=\"SynthWave watch face, mountains look\"></div></div>\
 <section id=\"open-source\"><h2>Open source</h2><p class=\"lead\">Free to use and read.</p><div class=\"grid two\">{open_source}</div></section>\
-<section id=\"products\"><h2>Products</h2><p class=\"lead\">Finished work you can buy. Paying for it keeps the open source side going.</p><div class=\"grid two\">{paid}</div></section>\
+<section id=\"products\"><h2>Products</h2><p class=\"lead\">Finished work you can install today.</p><div class=\"grid two\">{products}</div></section>\
 <section id=\"stack\"><h2>What we build with</h2><div class=\"grid narrow\">{stack_html}</div></section>\
 <section id=\"about\"><h2>About</h2><p class=\"lead\">Dodai Tech is a small software studio. We design once and build natively for each platform, from Rust libraries to Wear OS and Garmin apps. No accounts, no ads, no tracking. Our code lives in the <a href=\"{GITHUB}\">Dodai-Tech GitHub organisation</a>; write to <a href=\"mailto:{MAIL}\">{MAIL}</a>.</p></section>",
         big("#open-source", IconId::Code, "Open source", prim),
         big("#products", IconId::Dashboard, "Products", out)
     );
-    s.page("", "Dodai Tech – Open source and products", "Dodai Tech develops open source projects, a design-system kit with four designs, and sells watch faces for Wear OS and Garmin.",  &home)?;
+    s.page("", "Dodai Tech – Open source and products", "Dodai Tech develops open source projects, a design-system kit with four designs, and makes watch faces for Wear OS and Garmin.",  &home)?;
     Ok(())
 }
 
