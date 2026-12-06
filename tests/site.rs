@@ -156,6 +156,12 @@ fn the_watch_face_page_shows_pixelands_with_its_four_looks() {
 }
 
 #[test]
+fn the_watch_face_page_links_the_pixelands_store_listing() {
+    let html = fs::read_to_string(build().join("products/watchfaces/index.html")).expect("page");
+    assert!(html.contains("https://apps.garmin.com/apps/085ee93f-a356-49d0-96fd-7087eeebdb06"));
+}
+
+#[test]
 fn the_watch_face_page_links_the_garmin_store_listing() {
     let html = fs::read_to_string(build().join("products/watchfaces/index.html")).expect("page");
     assert!(html.contains("https://apps.garmin.com/apps/bc5757e4-365b-4714-b4a7-b5d720cdc2d6"));

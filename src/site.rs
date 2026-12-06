@@ -21,6 +21,8 @@ pub const PAGES: &[&str] = &[
 const GITHUB: &str = "https://github.com/Dodai-Tech";
 /// The SynthWave listing in the Garmin Connect IQ Store.
 const GARMIN_STORE: &str = "https://apps.garmin.com/apps/bc5757e4-365b-4714-b4a7-b5d720cdc2d6";
+/// The Pixelands listing on the Connect IQ Store.
+const PIXELANDS_STORE: &str = "https://apps.garmin.com/apps/085ee93f-a356-49d0-96fd-7087eeebdb06";
 const MAIL: &str = "dodaidev@gmail.com";
 /// Applies the saved choice (light, dark or system) before first paint; the buttons change it.
 const THEME_JS: &str = r#"(function(){var m=matchMedia("(prefers-color-scheme: dark)"),r=document.documentElement;function c(){try{return localStorage.getItem("dodai-theme")||"system"}catch(e){return"system"}}function a(){var v=c();r.dataset.theme=v==="dark"||(v==="system"&&m.matches)?"dodai-dark":"dodai";document.querySelectorAll(".theme button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.mode===v)})}a();m.addEventListener("change",a);document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".theme button");if(!b)return;try{localStorage.setItem("dodai-theme",b.dataset.mode)}catch(x){}a()});document.addEventListener("DOMContentLoaded",a)})();"#;
@@ -507,8 +509,12 @@ fn home_page(s: &Site<'_>) -> io::Result<()> {
             ),
         ),
         project("products/watchfaces/#pixelands", faces("", "wear-pixelands-hd", "garmin-pixelands-jurassic"), IconId::Watch, "Pixelands watch face", badge(Tone::Info, "Garmin · Wear OS in development"),
-            "An 8-bit game map on your wrist, with four looks: Adventure, Classic, HD and Jurassic. The sky follows the hour and the weather, a little hero bumps the time like question blocks and a dinosaur eats it. Submitted to the Connect IQ Store for Garmin; the Wear OS version is in development.",
-            s.link(prim, ControlSize::Small, "products/watchfaces/#pixelands", Some(IconId::Watch), "See the watch face"),
+            "An 8-bit game map on your wrist, with four looks: Adventure, Classic, HD and Jurassic. The sky follows the hour and the weather, a little hero bumps the time like question blocks and a dinosaur eats it. Available now on the Connect IQ Store for Garmin; the Wear OS version is in development.",
+            format!(
+                "{}{}",
+                s.link(prim, ControlSize::Small, "products/watchfaces/#pixelands", Some(IconId::Watch), "See the watch face"),
+                s.link(out, ControlSize::Small, PIXELANDS_STORE, Some(IconId::OpenInNew), "Get it on Connect IQ")
+            ),
         ),
     ].concat();
     let stack = [
@@ -566,7 +572,7 @@ fn watchfaces_page(s: &Site<'_>) -> io::Result<()> {
     let wf = format!(
         "<section><h1>Watch faces</h1><p class=\"lead\">Available on Garmin Connect IQ; the Wear OS versions (Watch Face Format) are in development. Every face has an always-on variant that keeps the lit area small, so AMOLED screens stay safe.</p></section>\
 <section><h2>SynthWave</h2><div class=\"stage\"><div class=\"gal\">{gal}</div></div></section>\
-<section id=\"pixelands\"><h2>Pixelands</h2><p class=\"lead\">A pixel-art game map with four looks you choose in the settings: Adventure, Classic, HD and Jurassic. The sky follows the real hour and the weather, and the always-on mode keeps a grey dot-matrix time.</p><div class=\"stage\"><div class=\"gal\">{pgal}</div></div><p>In HD a little hero runs under the time and bumps its bottom dots like question blocks; they break and grow back. In Jurassic a long-neck dinosaur eats them as its head passes, under a smoking volcano. Submitted to the Connect IQ Store for Garmin; the Wear OS version is in development.</p></section>\
+<section id=\"pixelands\"><h2>Pixelands</h2><p class=\"lead\">A pixel-art game map with four looks you choose in the settings: Adventure, Classic, HD and Jurassic. The sky follows the real hour and the weather, and the always-on mode keeps a grey dot-matrix time.</p><div class=\"stage\"><div class=\"gal\">{pgal}</div></div><p>In HD a little hero runs under the time and bumps its bottom dots like question blocks; they break and grow back. In Jurassic a long-neck dinosaur eats them as its head passes, under a smoking volcano. Available now on the Connect IQ Store for Garmin; the Wear OS version is in development.</p><p><a class=\"dodai-btn dodai-btn--primary dodai-btn--sm\" href=\"{PIXELANDS_STORE}\">Get it on Connect IQ</a></p></section>\
 <section><div class=\"grid\"><div class=\"dodai-panel\">{}<h3>{}SynthWave for Wear OS</h3><p>A watch face in Watch Face Format with two looks, Flat and Mountains at dusk. Light on the battery, with a true always-on mode.</p><p>In development, not available yet.</p></div><div class=\"dodai-panel\">{}<h3>{}SynthWave for Garmin</h3><p>The same watch face for Connect IQ, with an AMOLED-safe always-on mode.</p><p>{}</p></div></div></section>",
         faces("../../", "wear-synthwave", "wear-synthwave_mountains"),
         s.ico(IconId::Watch),
