@@ -536,7 +536,7 @@ fn home_page(s: &Site<'_>) -> io::Result<()> {
         .map(|(i, t, p, c)| s.card(*i, t, &format!("<p>{p}</p>{}", Site::chips(c))))
         .collect();
     let home = format!(
-        "<div class=\"hero\"><div><h1>Open source, and watch faces for your wrist.</h1><p class=\"lead\">We develop open source software, starting with Dodai UI, a design-system kit with four complete designs. We also make watch faces for Garmin, with Wear OS versions in development.</p><div class=\"row\">{}{}</div></div><div class=\"pair\"><img src=\"img/wear-synthwave.png\" alt=\"SynthWave watch face, flat look\"><img src=\"img/wear-synthwave_mountains.png\" alt=\"SynthWave watch face, mountains look\"></div></div>\
+        "<div class=\"hero\"><div><h1>Open source projects, from small libraries to tooling, and watch faces.</h1><p class=\"lead\">We build open source projects, from small libraries to tooling, starting with Dodai UI, a design-system kit with four complete designs. We also make watch faces, available now on Garmin, with Wear OS versions in development.</p><div class=\"row\">{}{}</div></div><div class=\"pair\"><img src=\"img/wear-synthwave.png\" alt=\"SynthWave watch face, flat look\"><img src=\"img/wear-synthwave_mountains.png\" alt=\"SynthWave watch face, mountains look\"></div></div>\
 <section id=\"open-source\"><h2>Open source</h2><p class=\"lead\">Free to use and read.</p><div class=\"grid two\">{open_source}</div></section>\
 <section id=\"products\"><h2>Products</h2><p class=\"lead\">Finished work you can install today.</p><div class=\"grid two\">{products}</div></section>\
 <section id=\"stack\"><h2>What we build with</h2><div class=\"grid narrow\">{stack_html}</div></section>\
@@ -544,7 +544,7 @@ fn home_page(s: &Site<'_>) -> io::Result<()> {
         big("#open-source", IconId::Code, "Open source", prim),
         big("#products", IconId::Dashboard, "Products", out)
     );
-    s.page("", "Dodai Tech – Open source and products", "Dodai Tech develops open source projects, a design-system kit with four designs, and makes watch faces for Wear OS and Garmin.",  &home)?;
+    s.page("", "Dodai Tech – Open source and products", "Dodai Tech builds open source projects, from small libraries to tooling, a design-system kit with four designs, and watch faces for Garmin, with Wear OS in development.",  &home)?;
     Ok(())
 }
 
