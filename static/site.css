@@ -43,7 +43,7 @@ header{margin-top:1rem;padding:.75rem 1.25rem;border:1px solid var(--dodai-borde
 .stage .gal{position:relative}
 .proj .pic{display:block;margin:-.25rem -.25rem 1rem;border-radius:1rem;overflow:hidden;background:#0b0b1a;aspect-ratio:16/9}
 .proj .pic img{width:100%;height:100%;object-fit:cover;display:block}
-.proj .pic .faces{height:100%;justify-content:center;align-items:center;margin:0;gap:.75rem}.proj .pic .faces img{width:auto;height:88%;border-radius:50%}
+.proj .pic .faces{height:100%;justify-content:center;align-items:center;margin:0;gap:.75rem}.proj .pic .faces img{width:auto;max-width:46%;height:88%;object-fit:contain;border-radius:50%}
 .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}@media(max-width:46rem){.grid.two{grid-template-columns:1fr}}
 
 iframe.live{width:100%;height:82vh;min-height:560px;border:1px solid var(--dodai-border,#0002);border-radius:16px;background:var(--dodai-background)}
@@ -65,3 +65,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--dodai-accent);outli
 .gh-link svg{width:1.6rem;height:1.6rem}
 .gh-link:hover,.gh-link:focus-visible{background:var(--dodai-text);color:var(--dodai-background);box-shadow:0 0 0 4px color-mix(in srgb,var(--dodai-text) 18%,transparent);transform:scale(1.06);outline:none}
 @media(max-width:46rem){.gh-link{margin-left:0}}
+/* Phones: grid and flex items may shrink below their content, nothing pans sideways. */
+.grid>*,.feature>*,.hero>*,.row>*{min-width:0}html,body{overflow-x:clip}img,svg,video{max-width:100%}
+/* Phones: a lighter blur keeps scrolling smooth, and the sticky-free header takes less height. */
+@media(max-width:46rem){header,.dodai-panel,.chart,footer .wrap{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}}
