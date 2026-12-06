@@ -498,16 +498,16 @@ fn home_page(s: &Site<'_>) -> io::Result<()> {
             format!("{}{}", s.link(prim, ControlSize::Small, "design-system/showcase/", Some(IconId::Palette), "Live showcase"), s.link(out, ControlSize::Small, "design-system/", Some(IconId::OpenInNew), "Read more"))),
     ].concat();
     let products = [
-        project("products/watchfaces/", faces("", "wear-synthwave", "garmin-synthwave_mountains"), IconId::Watch, "SynthWave watch face", format!("{}{}", badge(Tone::Success, "Free"), badge(Tone::Info, "Wear OS · Garmin")),
-            "A retro outrun sunset for your wrist, with two looks, Flat and Mountains. The same face on Wear OS and Garmin, with a true always-on mode. Available now on the Connect IQ Store for Garmin; the Wear OS version is coming to Google Play.",
+        project("products/watchfaces/", faces("", "wear-synthwave", "garmin-synthwave_mountains"), IconId::Watch, "SynthWave watch face", format!("{}{}", badge(Tone::Success, "Free"), badge(Tone::Info, "Garmin · Wear OS in development")),
+            "A retro outrun sunset for your wrist, with two looks, Flat and Mountains. With a true always-on mode. Available now on the Connect IQ Store for Garmin; the Wear OS version is in development.",
             format!(
                 "{}{}",
                 s.link(prim, ControlSize::Small, "products/watchfaces/", Some(IconId::Watch), "See the watch face"),
                 s.link(out, ControlSize::Small, GARMIN_STORE, Some(IconId::OpenInNew), "Get it on Connect IQ")
             ),
         ),
-        project("products/watchfaces/#pixelands", faces("", "wear-pixelands-hd", "garmin-pixelands-jurassic"), IconId::Watch, "Pixelands watch face", badge(Tone::Info, "Wear OS · Garmin"),
-            "An 8-bit game map on your wrist, with four looks: Adventure, Classic, HD and Jurassic. The sky follows the hour and the weather, a little hero bumps the time like question blocks and a dinosaur eats it. Submitted to the Connect IQ Store; the Wear OS version is coming to Google Play.",
+        project("products/watchfaces/#pixelands", faces("", "wear-pixelands-hd", "garmin-pixelands-jurassic"), IconId::Watch, "Pixelands watch face", badge(Tone::Info, "Garmin · Wear OS in development"),
+            "An 8-bit game map on your wrist, with four looks: Adventure, Classic, HD and Jurassic. The sky follows the hour and the weather, a little hero bumps the time like question blocks and a dinosaur eats it. Submitted to the Connect IQ Store for Garmin; the Wear OS version is in development.",
             s.link(prim, ControlSize::Small, "products/watchfaces/#pixelands", Some(IconId::Watch), "See the watch face"),
         ),
     ].concat();
@@ -536,7 +536,7 @@ fn home_page(s: &Site<'_>) -> io::Result<()> {
         .map(|(i, t, p, c)| s.card(*i, t, &format!("<p>{p}</p>{}", Site::chips(c))))
         .collect();
     let home = format!(
-        "<div class=\"hero\"><div><h1>Open source, and watch faces for your wrist.</h1><p class=\"lead\">We develop open source software, starting with Dodai UI, a design-system kit with four complete designs. We also make watch faces for Wear OS and Garmin.</p><div class=\"row\">{}{}</div></div><div class=\"pair\"><img src=\"img/wear-synthwave.png\" alt=\"SynthWave watch face, flat look\"><img src=\"img/wear-synthwave_mountains.png\" alt=\"SynthWave watch face, mountains look\"></div></div>\
+        "<div class=\"hero\"><div><h1>Open source, and watch faces for your wrist.</h1><p class=\"lead\">We develop open source software, starting with Dodai UI, a design-system kit with four complete designs. We also make watch faces for Garmin, with Wear OS versions in development.</p><div class=\"row\">{}{}</div></div><div class=\"pair\"><img src=\"img/wear-synthwave.png\" alt=\"SynthWave watch face, flat look\"><img src=\"img/wear-synthwave_mountains.png\" alt=\"SynthWave watch face, mountains look\"></div></div>\
 <section id=\"open-source\"><h2>Open source</h2><p class=\"lead\">Free to use and read.</p><div class=\"grid two\">{open_source}</div></section>\
 <section id=\"products\"><h2>Products</h2><p class=\"lead\">Finished work you can install today.</p><div class=\"grid two\">{products}</div></section>\
 <section id=\"stack\"><h2>What we build with</h2><div class=\"grid narrow\">{stack_html}</div></section>\
@@ -557,10 +557,10 @@ fn watchfaces_page(s: &Site<'_>) -> io::Result<()> {
     let pgal: String = [("wear-pixelands-adventure", "Wear OS, Adventure"), ("wear-pixelands-classic", "Wear OS, Classic"), ("garmin-pixelands-hd", "Garmin, HD"), ("garmin-pixelands-jurassic", "Garmin, Jurassic"), ("wear-pixelands-hd", "Wear OS, HD"), ("wear-pixelands-ambient", "Wear OS, always-on")]
         .iter().map(|(f, c)| format!("<figure><img src=\"../../img/{f}.png\" alt=\"{c}\"><figcaption>{c}</figcaption></figure>")).collect();
     let wf = format!(
-        "<section><h1>Watch faces</h1><p class=\"lead\">One look on two platforms: Wear OS in Watch Face Format, and Garmin Connect IQ. Every face has an always-on variant that keeps the lit area small, so AMOLED screens stay safe.</p></section>\
+        "<section><h1>Watch faces</h1><p class=\"lead\">Available on Garmin Connect IQ; the Wear OS versions (Watch Face Format) are in development. Every face has an always-on variant that keeps the lit area small, so AMOLED screens stay safe.</p></section>\
 <section><h2>SynthWave</h2><div class=\"stage\"><div class=\"gal\">{gal}</div></div></section>\
-<section id=\"pixelands\"><h2>Pixelands</h2><p class=\"lead\">A pixel-art game map with four looks you choose in the settings: Adventure, Classic, HD and Jurassic. The sky follows the real hour and the weather, and the always-on mode keeps a grey dot-matrix time.</p><div class=\"stage\"><div class=\"gal\">{pgal}</div></div><p>In HD a little hero runs under the time and bumps its bottom dots like question blocks; they break and grow back. In Jurassic a long-neck dinosaur eats them as its head passes, under a smoking volcano. Submitted to the Connect IQ Store for Garmin; the Wear OS version is coming to Google Play.</p></section>\
-<section><div class=\"grid\"><div class=\"dodai-panel\">{}<h3>{}SynthWave for Wear OS</h3><p>A watch face in Watch Face Format with two looks, Flat and Mountains at dusk. Light on the battery, with a true always-on mode.</p><p>Coming soon to Google Play.</p></div><div class=\"dodai-panel\">{}<h3>{}SynthWave for Garmin</h3><p>The same watch face for Connect IQ, with an AMOLED-safe always-on mode.</p><p>{}</p></div></div></section>",
+<section id=\"pixelands\"><h2>Pixelands</h2><p class=\"lead\">A pixel-art game map with four looks you choose in the settings: Adventure, Classic, HD and Jurassic. The sky follows the real hour and the weather, and the always-on mode keeps a grey dot-matrix time.</p><div class=\"stage\"><div class=\"gal\">{pgal}</div></div><p>In HD a little hero runs under the time and bumps its bottom dots like question blocks; they break and grow back. In Jurassic a long-neck dinosaur eats them as its head passes, under a smoking volcano. Submitted to the Connect IQ Store for Garmin; the Wear OS version is in development.</p></section>\
+<section><div class=\"grid\"><div class=\"dodai-panel\">{}<h3>{}SynthWave for Wear OS</h3><p>A watch face in Watch Face Format with two looks, Flat and Mountains at dusk. Light on the battery, with a true always-on mode.</p><p>In development, not available yet.</p></div><div class=\"dodai-panel\">{}<h3>{}SynthWave for Garmin</h3><p>The same watch face for Connect IQ, with an AMOLED-safe always-on mode.</p><p>{}</p></div></div></section>",
         faces("../../", "wear-synthwave", "wear-synthwave_mountains"),
         s.ico(IconId::Watch),
         faces("../../", "garmin-synthwave", "garmin-synthwave_mountains"),
