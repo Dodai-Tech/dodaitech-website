@@ -506,7 +506,7 @@ fn home_page(s: &Site<'_>) -> io::Result<()> {
                 s.link(out, ControlSize::Small, GARMIN_STORE, Some(IconId::OpenInNew), "Get it on Connect IQ")
             ),
         ),
-        project("products/watchfaces/#pixelands", faces("", "wear-pixelands-hd", "garmin-pixelands-jurassic"), IconId::Watch, "Pixelands watch face", badge(Tone::Info, "Wear OS · Garmin").to_string(),
+        project("products/watchfaces/#pixelands", faces("", "wear-pixelands-hd", "garmin-pixelands-jurassic"), IconId::Watch, "Pixelands watch face", badge(Tone::Info, "Wear OS · Garmin"),
             "An 8-bit game map on your wrist, with four looks: Adventure, Classic, HD and Jurassic. The sky follows the hour and the weather, a little hero bumps the time like question blocks and a dinosaur eats it. Submitted to the Connect IQ Store; the Wear OS version is coming to Google Play.",
             s.link(prim, ControlSize::Small, "products/watchfaces/#pixelands", Some(IconId::Watch), "See the watch face"),
         ),
