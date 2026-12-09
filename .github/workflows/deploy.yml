@@ -6,6 +6,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # dodai-ui tells us its showcase changed (its Website workflow): rebuild the wasm from its main.
+  repository_dispatch:
+    types: [dodai-ui-updated]
 
 env:
   RUSTUP_MAX_RETRIES: "10"
@@ -28,12 +31,21 @@ jobs:
             echo "rustup install failed, retrying..."; sleep 15
           done
           echo "$HOME/.cargo/bin" >> $GITHUB_PATH
+      - uses: actions/checkout@v7
+        if: github.event_name != 'push'
+        with:
+          repository: Dodai-Tech/dodai-ui
+          ref: ${{ github.event.client_payload.sha || 'main' }}
+          path: dodai-ui
       - uses: hustcer/setup-nu@v3
         with:
           version: "0.116.1"
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+      - name: Rebuild the showcase wasm
+        if: github.event_name != 'push'
+        run: nu scripts/build-showcase.nu --dodai-ui dodai-ui
       - run: nu scripts/deploy.nu --build
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
