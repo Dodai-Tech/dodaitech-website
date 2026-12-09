@@ -178,10 +178,11 @@ fn every_page_has_a_language_title_and_description() {
     let out = build();
     let mut pages = Vec::new();
     html_files(&out, &mut pages);
-    for p in pages
-        .iter()
-        .filter(|p| !p.to_string_lossy().contains("design-system/showcase"))
-    {
+    for p in pages.iter().filter(|p| {
+        !p.to_string_lossy()
+            .replace('\\', "/")
+            .contains("design-system/showcase")
+    }) {
         let html = fs::read_to_string(p).expect("page");
         for needle in ["<html lang=\"en\"", "<title>", "name=\"description\""] {
             assert!(html.contains(needle), "{} lacks {needle}", p.display());
@@ -213,10 +214,11 @@ fn the_footer_links_the_privacy_policy_on_every_page() {
     let out = build();
     let mut pages = Vec::new();
     html_files(&out, &mut pages);
-    for p in pages
-        .iter()
-        .filter(|p| !p.to_string_lossy().contains("design-system/showcase"))
-    {
+    for p in pages.iter().filter(|p| {
+        !p.to_string_lossy()
+            .replace('\\', "/")
+            .contains("design-system/showcase")
+    }) {
         let html = fs::read_to_string(p).expect("page");
         assert!(html.contains("href=\"/privacy/\""), "{}", p.display());
     }
